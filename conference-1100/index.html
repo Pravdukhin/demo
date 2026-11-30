@@ -111,7 +111,7 @@ button{font:inherit;color:inherit}
 .tb.on circle.ring,.mk.on circle.ring{opacity:.9}
 g.drop circle.ring{opacity:1;stroke-dasharray:5 4}
 g.me circle.ring{opacity:1}
-#svg.pk g.full{opacity:.35}
+
 .count{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
 .count b{font-weight:300;font-size:34px;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
 .count span{color:var(--dim);font-size:14px}
@@ -120,6 +120,28 @@ g.me circle.ring{opacity:1}
 .eyeNote i{flex:none;width:12px;height:12px;margin-top:4px;border-radius:50%;border:2px solid var(--amber);box-shadow:0 0 0 2px rgba(242,166,72,.25)}
 .dock{position:fixed;z-index:5;left:var(--pad-l);right:calc(var(--pad-r) + 4px);display:none;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px 30px;align-items:start;overflow-y:auto;scrollbar-width:thin;padding:14px 18px 12px;border-radius:16px;background:rgba(5,16,29,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 body.plan .dock{display:grid}
+.dock.dk{grid-template-columns:1fr;align-content:start}
+.dock.dk .tray{border-top:0;padding-top:0}
+.dock.dk .th{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:-10px;background:rgba(5,16,29,.96);padding:4px 0 6px;z-index:1}
+.dock.dk .th h4{margin:0}
+.dock.dk .th .drophint{color:var(--dim);font-size:12.5px;margin-right:auto}
+.dock.dk .tools{margin-top:0}
+.dock.dt .seats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dock.dt .chip{white-space:normal;text-align:left;line-height:1.15;border-radius:10px;font-size:12px;padding:3px 6px;text-overflow:clip}
+.dock.dt .seats{column-gap:6px}
+.dock.dt .seats li{gap:4px}
+.dock.dt .seats li .n{width:13px}
+.dock.dt .seats li{min-height:37px}
+.dock[hidden]{display:none!important}
+.dock.dt{display:none;grid-template-columns:1fr;align-content:start}
+body.plan .dock.dt{display:grid}
+.dock.dt .drophint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+.dock.dt .th{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-bottom:10px}
+.dock.dt .th h4{margin:0;margin-right:auto}
+.dock.dt .tools{margin-top:0}
+.dock .seats li{min-height:34px}
+.dock{padding:10px 16px 10px}
+body.plan .ticks{display:none}
 .card .ch{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .card h3{margin:0;font-weight:400;font-size:20px;letter-spacing:-.01em}
 .card .c{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
@@ -160,8 +182,12 @@ body.plan .dock{display:grid}
 .L-pass video{transition:opacity .15s linear}
 @media (min-width:761px){
   body.plan .shade{opacity:0}
-  body.plan .panel{top:calc(var(--top) + 14px);bottom:auto;width:min(760px,62vw);justify-content:flex-start}
-  body.plan .pin h2{font-size:clamp(24px,2.4vw,34px);margin-bottom:6px}
+  body.plan .panel{top:calc(var(--top) + 10px);bottom:auto;width:min(520px,40vw);justify-content:flex-start}
+  body.plan .pin .lbl{margin-bottom:6px}
+  body.plan .count{margin-bottom:6px}body.plan .count b{font-size:26px}
+  body.plan .pin p.hint{font-size:13px;margin-bottom:4px;line-height:1.45}
+  @media (max-width:1200px){body.plan .panel{width:36vw}}
+  body.plan .pin h2{font-size:clamp(22px,2vw,28px);margin-bottom:4px}
   body.plan .pin p{margin-bottom:10px;max-width:60ch}
   body.plan .tl,body.plan .note{display:none}
   body.plan .pin .btn{padding:8px 16px;font-size:14px}
@@ -214,7 +240,7 @@ body.plan .dock{display:grid}
   .planbox{position:relative;inset:auto;height:calc(var(--vh) * 3.2);width:calc(var(--vh) * 3.2 * 1.7778);margin-top:calc(var(--vh) * -1.12)}
   .big{left:50%;top:calc(var(--vt) + 28vw);width:64px;height:64px}
   body.plan .bar,body.view .bar{visibility:hidden}
-  .dock,body.plan .dock{display:none}
+  .dock,body.plan .dock,body.plan .dock.dt{display:none}
   .count b{font-size:26px}
   .vbtn{font-size:12px;padding:5px 11px}
   body.plan .panel,body.view .panel{bottom:0}
@@ -236,7 +262,8 @@ body.plan .dock{display:grid}
 <div class="lng" id="lng"><a class="home" id="home" href="https://pravdukhin.com/#interactive">← pravdukhin.com</a><button type="button" class="lsw" id="lsw" aria-haspopup="listbox" aria-expanded="false"><span id="lsc">RU</span><i class="cv"></i></button><div class="lsd" id="lsd" role="listbox"><button type="button" data-l="en" aria-pressed="false"><span class="k">EN</span>English<span class="ok">✓</span></button><button type="button" data-l="ru" aria-pressed="true"><span class="k">RU</span>Русский<span class="ok">✓</span></button></div></div>
 <ol class="ticks" id="ticks"></ol>
 <div class="panel"><div class="pin" id="pin" aria-live="polite"></div></div>
-<div class="dock" id="dock"></div>
+<div class="dock dk" id="dock"></div>
+<div class="dock dt" id="dockT"></div>
 <div class="gh" id="gh" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="bar" id="bar"><button class="pp" id="pp" aria-label="Play"></button><div class="rail" id="rail"><u id="ld"></u><i id="fill"></i><b id="knob"></b></div><span class="tm" id="tm"></span></div>
@@ -287,8 +314,8 @@ var CH=[
  {t:77.4,ru:{k:'Схема',l:'Схема зала',h:'От сцены к схеме',p:['Камера поднимается над залом, и он превращается в схему рассадки. На ней отмечены столы: с каждого можно посмотреть, как видно сцену.']},
        en:{k:'Plan',l:'Hall plan',h:'From the stage to the plan',p:['The camera rises above the hall and it turns into the seating plan. Tables are marked on it: from each one you can check the view of the stage.']}}
 ];
-var T={ru:{viewW:'вид на сцену',steps:['3D · репетиция','3D · мероприятие','Схема'],planL:'Схема зала',planH:'Пересадите гостя',planP:'Нажмите на стол. Имя перетащите на другой стол или нажмите на имя, а затем на стол.',viewsNote:'Столы с отметкой открывают вид на сцену с этого места.',seated:'гостей посажено',of:'из',tray:'Без места · {n}',trayEmpty:'Все гости рассажены. Сюда можно вернуть гостя без места.',seatsOf:'{a} из {b}',free:'свободно',pick:'Нажмите на имя, чтобы увидеть соседей.',nb:'Соседи: {a} и {b}',nb1:'Сосед: {a}',nb0:'Соседей пока нет',picked:'{name}: нажмите на стол или место',moved:'{name} → стол {n}',unseated:'{name} без места',full:'Стол {n} занят полностью',saveBtn:'Сохранить рассадку',savedBtn:'Рассадка сохранена',saveDone:'Рассадка сохранена в этом браузере',reset:'Вернуть исходную',resetDone:'Рассадка возвращена',goView:'Вид на сцену с этого стола →',vbtn:'Вид на сцену',noTable:'Нажмите на стол на схеме: появятся его гости.',listL:'Вид на сцену со столов',again:'Смотреть 3D сначала',toPlan:'К схеме зала',back:'← К схеме',viewL:'Вид с места',note:'Рабочая демонстрация. Материалы проекта не для публикации.',tbl:'Стол',sw:'Листайте вверх',swPlan:'Назад в 3D',swView:'Назад к схеме'},
-       en:{viewW:'view of the stage',steps:['3D · rehearsal','3D · event','Plan'],planL:'Hall plan',planH:'Move a guest',planP:'Tap a table. Drag a name to another table, or tap a name and then a table.',viewsNote:'Highlighted tables open the view of the stage from that seat.',seated:'guests seated',of:'of',tray:'No seat · {n}',trayEmpty:'Everyone is seated. Drop a guest here to remove their seat.',seatsOf:'{a} of {b}',free:'free',pick:'Tap a name to see the neighbours.',nb:'Neighbours: {a} and {b}',nb1:'Neighbour: {a}',nb0:'No neighbours yet',picked:'{name}: tap a table or a seat',moved:'{name} → table {n}',unseated:'{name} has no seat',full:'Table {n} is full',saveBtn:'Save seating',savedBtn:'Seating saved',saveDone:'Seating saved in this browser',reset:'Restore original',resetDone:'Seating restored',goView:'View of the stage from this table →',vbtn:'View of the stage',noTable:'Tap a table on the plan to see its guests.',listL:'Stage views from tables',again:'Watch the 3D again',toPlan:'To the hall plan',back:'← Back to the plan',viewL:'View from the seat',note:'Working demo. Project materials are not for publication.',tbl:'Table',sw:'Swipe up',swPlan:'Back to 3D',swView:'Back to the plan'}};
+var T={ru:{viewW:'вид на сцену',steps:['3D · репетиция','3D · мероприятие','Схема'],planL:'Схема зала',planH:'Пересадите гостя',planP:'Нажмите на стол. Имя перетащите на другой стол или нажмите на имя, а затем на стол.',viewsNote:'Стол с отметкой: вид на сцену с этого места.',seated:'гостей посажено',of:'из',tray:'Без места · {n}',trayEmpty:'Все гости рассажены. Сюда можно вернуть гостя без места.',seatsOf:'{a} из {b}',free:'свободно',pick:'Нажмите на имя, чтобы увидеть соседей.',nb:'Соседи: {a} и {b}',nb1:'Сосед: {a}',nb0:'Соседей пока нет',picked:'{name}: нажмите на стол или место',moved:'{name} → стол {n}',unseated:'{name} без места',full:'Стол {n} занят полностью',saveBtn:'Сохранить рассадку',savedBtn:'Рассадка сохранена',saveDone:'Рассадка сохранена в этом браузере',reset:'Вернуть исходную',resetDone:'Рассадка возвращена',goView:'Вид на сцену с этого стола →',vbtn:'Вид на сцену',noTable:'Нажмите на стол на схеме: появятся его гости.',listL:'Вид на сцену со столов',dropHint:'Перетащите сюда гостя, чтобы убрать его со стола.',again:'Смотреть 3D сначала',toPlan:'К схеме зала',back:'← К схеме',viewL:'Вид с места',note:'Рабочая демонстрация. Материалы проекта не для публикации.',tbl:'Стол',sw:'Листайте вверх',swPlan:'Назад в 3D',swView:'Назад к схеме'},
+       en:{viewW:'view of the stage',steps:['3D · rehearsal','3D · event','Plan'],planL:'Hall plan',planH:'Move a guest',planP:'Tap a table. Drag a name to another table, or tap a name and then a table.',viewsNote:'Highlighted table: view of the stage from that seat.',seated:'guests seated',of:'of',tray:'No seat · {n}',trayEmpty:'Everyone is seated. Drop a guest here to remove their seat.',seatsOf:'{a} of {b}',free:'free',pick:'Tap a name to see the neighbours.',nb:'Neighbours: {a} and {b}',nb1:'Neighbour: {a}',nb0:'No neighbours yet',picked:'{name}: tap a table or a seat',moved:'{name} → table {n}',unseated:'{name} has no seat',full:'Table {n} is full',saveBtn:'Save seating',savedBtn:'Seating saved',saveDone:'Seating saved in this browser',reset:'Restore original',resetDone:'Seating restored',goView:'View of the stage from this table →',vbtn:'View of the stage',noTable:'Tap a table on the plan to see its guests.',listL:'Stage views from tables',dropHint:'Drag a guest here to take them off a table.',again:'Watch the 3D again',toPlan:'To the hall plan',back:'← Back to the plan',viewL:'View from the seat',note:'Working demo. Project materials are not for publication.',tbl:'Table',sw:'Swipe up',swPlan:'Back to 3D',swView:'Back to the plan'}};
 function PV(k){return 'media/'+(matchMedia('(max-width:760px)').matches?'p2m_':'p2_')+k+'.mp4'}
 var TB=[
  {n:1,x:695.8,y:544.3,img:'media/v2_A34.jpg',pass:PV('A34'),back:PV('A34r'),ru:'Стол A34',en:'Table A34'},
@@ -353,7 +380,7 @@ function scrub(d){var t=gt()+d;if(t>=TOTAL-0.06&&d>0){toPlan();return}seek(t,fal
 var wAcc=0,wT=0,pAcc=0,pT=0;
 window.addEventListener('wheel',function(e){
   if(e.target.closest&&e.target.closest('#lng'))return;
-  var pin=e.target.closest&&e.target.closest('#pin,#dock');
+  var pin=e.target.closest&&e.target.closest('#pin,#dock,#dockT');
   var dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1),now=Date.now();
   if(mode==='view')return;
   if(mode==='plan'){if(pin&&pin.scrollHeight>pin.clientHeight+4)return;e.preventDefault();if(now-pT>500)pAcc=0;pT=now;if(dy<0){pAcc-=dy;if(pAcc>150){pAcc=0;toFilm(TOTAL-0.4,false)}}return}
@@ -439,7 +466,7 @@ function back(){var c=cur;if(mode!=='view'||!c||!c.back||PB){toPlan();return}PB=
 $('Lpass').addEventListener('click',function(){if(PB===1){$('pv').pause();endIn(cur)}else if(PB===2){$('pv').pause();PB=0;toPlan()}});
 
 /* ---------- рассадка: гости вымышлены ---------- */
-var SEATS=10,NG=1100,STORE='demo-seating-kl1100';
+var SEATS=10,NG=1100,UN=40,STORE='demo-seating-kl1100b';
 function tName(n){return (n<=63?'A':'B')+n}
 TB.forEach(function(b){var q=TBL.filter(function(t){return Math.abs(b.x-t[1])<4&&Math.abs(b.y-t[2])<4})[0];b.t=q?q[0]:null});
 function viewOf(n){if(n==null)return null;for(var i=0;i<TB.length;i++)if(TB[i].t===n)return TB[i];return null}
@@ -456,11 +483,11 @@ var guests=[],G={},st0={},at={};
     do{ru=pk(f?NM.ruF:NM.ruM)+' '+(f?fem(pk(NM.ruS)):pk(NM.ruS));k++}while(used[ru]&&k<50);used[ru]=1;k=0;
     do{en=pk(NM.enF)+' '+pk(NM.enS);k++}while(usedE[en]&&k<50);usedE[en]=1;
     var g={id:id,ru:ru,en:en};guests.push(g);G[id]=g}
-  /* свободные места: 1260 мест, 1094 гостя за столами, 6 без места */
-  var nT=TBL.length,free=nT*SEATS-(NG-6),fr={};TBL.forEach(function(t){fr[t[0]]=0});
+  /* 1260 мест, 1060 гостей за столами, 40 без места */
+  var nT=TBL.length,free=nT*SEATS-(NG-UN),fr={};TBL.forEach(function(t){fr[t[0]]=0});
   while(free>0){var t=TBL[Math.floor(R()*nT)][0];if(fr[t]<3){fr[t]++;free--}}
   var gi=0;TBL.forEach(function(t){var n=t[0],empty={};while(Object.keys(empty).length<fr[n])empty[Math.floor(R()*SEATS)]=1;
-    for(var q=0;q<SEATS;q++)if(!empty[q]&&gi<NG-6){st0[guests[gi].id]=[n,q];gi++}});
+    for(var q=0;q<SEATS;q++)if(!empty[q]&&gi<NG-UN){st0[guests[gi].id]=[n,q];gi++}});
   guests.forEach(function(g){if(!st0[g.id])st0[g.id]=null})})();
 function loadState(){var sv=null;try{sv=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){}guests.forEach(function(g){at[g.id]=st0[g.id]?st0[g.id].slice():null});if(sv&&sv.v===1)for(var id in sv.at)if(G[id])at[id]=sv.at[id]}
 loadState();
@@ -485,14 +512,19 @@ function cardHTML(){
 function trayHTML(){var fr=guests.filter(function(g){return !at[g.id]});
   return '<div class="tray" id="tray"><h4>'+tt('tray',{n:fr.length})+'</h4><div class="chips">'+(fr.length?fr.map(function(g){return chipHTML(g.id)}).join(''):'<span class="none">'+tt('trayEmpty')+'</span>')+'</div></div>'}
 function toolsHTML(){return '<div class="tools"><button class="btn'+(svState===1?'':' off')+'" data-a="save">'+tt(svState===2?'savedBtn':'saveBtn')+'</button><button class="ghostlink" data-a="reset">'+tt('reset')+'</button>'+(small?'':'<button class="ghostlink" data-a="film">'+tt('again')+'</button>')+'</div>'}
-function seatHTML(){return small?cardHTML()+trayHTML()+toolsHTML():'<div>'+cardHTML()+'</div><div>'+trayHTML()+toolsHTML()+'</div>'}
-function dock(){var d=$('dock');if(small||mode!=='plan'){d.innerHTML='';return}d.innerHTML=seatHTML();placeDock()}
-function placeDock(){var d=$('dock');if(small||mode!=='plan'||!d.firstChild)return;var svg=$('svg'),M=svg.getScreenCTM();if(!M)return;var p=svg.createSVGPoint();p.x=0;p.y=722;var hb=p.matrixTransform(M).y;
+function seatHTML(){return cardHTML()+trayHTML()+toolsHTML()}
+function dock(){var d=$('dock'),e=$('dockT');if(small||mode!=='plan'){d.innerHTML='';e.innerHTML='';return}
+  var fr=guests.filter(function(g){return !at[g.id]});
+  d.innerHTML='<div class="tray" id="tray"><div class="th"><h4>'+tt('tray',{n:fr.length})+'</h4><span class="drophint">'+tt('dropHint')+'</span>'+toolsHTML()+'</div><div class="chips">'+(fr.length?fr.map(function(g){return chipHTML(g.id)}).join(''):'<span class="none">'+tt('trayEmpty')+'</span>')+'</div></div>';
+  if(curTable==null){e.innerHTML='';e.hidden=true}else{e.hidden=false;e.innerHTML=cardHTML()}placeDock()}
+function placeDock(){var d=$('dock'),e=$('dockT');if(small||mode!=='plan'||!d.firstChild)return;var svg=$('svg'),M=svg.getScreenCTM();if(!M)return;var p=svg.createSVGPoint();p.x=0;p.y=722;var hb=p.matrixTransform(M).y;p.y=362;var ht=p.matrixTransform(M).y;
   var bt=$('bar').getBoundingClientRect().top,bot=innerHeight-bt+8,top=hb+12;
-  d.style.top='auto';d.style.bottom=bot+'px';d.style.maxHeight=Math.max(150,innerHeight-bot-top)+'px'}
+  d.style.bottom=bot+'px';d.style.maxHeight='none';
+  var pr=$('pin').getBoundingClientRect(),l=Math.max(pr.right+28,innerWidth*0.42),t0=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))||56;t0+=12;
+  e.style.left=l+'px';e.style.right=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad-r'))||20)+'px';e.style.top=t0+'px';e.style.bottom='auto';e.style.height='auto';e.style.maxHeight=Math.max(150,ht-10-t0)+'px';d.style.top=top+'px'}
 function placeV(){var b=$('vbtn'),v=viewOf(curTable);if(!v||mode!=='plan'){b.hidden=true;return}var t=TBL.filter(function(x){return x[0]===curTable})[0],svg=$('svg'),M=svg.getScreenCTM(),pb=$('planbox').getBoundingClientRect();if(!M||!t){b.hidden=true;return}
   var p=svg.createSVGPoint();p.x=t[1];p.y=t[2]-28;var q=p.matrixTransform(M);b.textContent=tt('vbtn');b.dataset.t=v.n;b.style.left=(q.x-pb.left)+'px';b.style.top=(q.y-pb.top)+'px';b.hidden=false}
-function refreshSeat(){SM=seatMap();marks();if(mode!=='plan')return;var p=$('pin'),st=p.scrollTop;p.innerHTML=html();p.scrollTop=st;var d=$('dock'),ds=d.scrollTop;dock();d.scrollTop=ds}
+function refreshSeat(){SM=seatMap();marks();if(mode!=='plan')return;var p=$('pin'),st=p.scrollTop;p.innerHTML=html();p.scrollTop=st;var d=$('dock'),ds=d.scrollTop,e=$('dockT'),es=e.scrollTop;dock();d.scrollTop=ds;e.scrollTop=es}
 function changed(){svState=1;refreshSeat()}
 function flash(n){}
 function onTable(n){if(picked&&(!at[picked]||at[picked][0]!==n)){if(seatsOf(n).indexOf(null)>=0){moveToTable(picked,n);return}toast(tt('full',{n:tName(n)}));return}curTable=n;picked=null;refreshSeat();if(small){var p=$('pin'),b=p.querySelector('.seatbox');if(b)p.scrollTo({top:b.offsetTop-10,behavior:'smooth'})}}
@@ -522,7 +554,7 @@ document.addEventListener('pointercancel',function(){if(gd){clearTimeout(gd.time
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.chip'))e.preventDefault()});
 document.addEventListener('click',function(e){if(supp||mode!=='plan')return;var a=e.target.closest('[data-a]');
   if(a&&a.dataset.a==='save'){saveAll();return}if(a&&a.dataset.a==='reset'){resetAll();return}
-  if(a&&a.dataset.a==='film'&&e.target.closest('#dock')){toFilm(0,true);return}
+  if(a&&a.dataset.a==='film'&&e.target.closest('#dock,#dockT')){toFilm(0,true);return}
   var dt=e.target.closest('#dock [data-t]');if(dt){openView(+dt.dataset.t);return}
   var c=e.target.closest('.chip');if(c){var id=+c.dataset.g;picked=picked===id?null:id;if(picked&&at[picked])curTable=at[picked][0];refreshSeat();if(picked&&!at[picked])toast(tt('picked',{name:name(picked)}));return}
   var li=e.target.closest('.seats li');if(li&&picked&&curTable!=null){moveToSeat(picked,curTable,+li.dataset.s);return}
