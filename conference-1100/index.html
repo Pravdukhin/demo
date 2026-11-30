@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
 .planbox{position:absolute;inset:0}
 .planbox img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .planbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tb circle{fill:rgba(8,20,36,.72);stroke:rgba(232,236,241,.45);stroke-width:1.2}
+.tb circle.c{fill:rgba(8,20,36,.72);stroke:rgba(232,236,241,.45);stroke-width:1.2}
 .tb text{fill:rgba(232,236,241,.82);font-family:var(--font);font-weight:400;font-size:12.5px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .half{fill:rgba(232,236,241,.5);font-family:var(--font);font-weight:300;font-size:64px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #svg{transition:opacity .35s ease}
@@ -102,6 +102,59 @@ button{font:inherit;color:inherit}
 .mk text{fill:var(--ink);font-family:var(--font);font-weight:500;font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .mk:hover text,.mk.on text{fill:var(--night)}
 .note{font-size:12px;color:var(--dim);margin-top:14px}
+/* рассадка */
+.tb .hit,.mk .hit{fill:transparent;stroke:none}
+.tb,.mk{cursor:pointer}
+.tb.on circle.c{fill:var(--amber);stroke:var(--amber)}
+.tb.on text{fill:var(--night)}
+.tb circle.ring,.mk circle.ring{fill:none;stroke:var(--amber);stroke-width:2;opacity:0}
+.tb.on circle.ring,.mk.on circle.ring{opacity:.9}
+g.drop circle.ring{opacity:1;stroke-dasharray:5 4}
+g.me circle.ring{opacity:1}
+#svg.pk g.full{opacity:.35}
+.count{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.count b{font-weight:300;font-size:34px;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.count span{color:var(--dim);font-size:14px}
+.pin p.hint,.dock p.hint{font-size:14px;color:var(--ink-soft);margin:0 0 8px}
+.eyeNote{display:flex;gap:8px;align-items:flex-start}
+.eyeNote i{flex:none;width:12px;height:12px;margin-top:4px;border-radius:50%;border:2px solid var(--amber);box-shadow:0 0 0 2px rgba(242,166,72,.25)}
+.dock{position:fixed;z-index:5;left:var(--pad-l);right:calc(var(--pad-r) + 4px);display:none;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px 30px;align-items:start;overflow-y:auto;scrollbar-width:thin;padding:14px 18px 12px;border-radius:16px;background:rgba(5,16,29,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.plan .dock{display:grid}
+.card .ch{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.card h3{margin:0;font-weight:400;font-size:20px;letter-spacing:-.01em}
+.card .c{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.alink{appearance:none;background:none;border:0;padding:0;color:var(--amber);font-size:14px;cursor:pointer;text-align:left}
+.alink:hover{text-decoration:underline;text-underline-offset:3px}
+.card .alink{margin-left:auto}
+.seats{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.dock .seats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.seats li{display:flex;align-items:center;gap:7px;min-height:38px;border-bottom:1px solid rgba(34,50,74,.6);transition:background .2s;min-width:0}
+.seats li .n{width:16px;flex:none;text-align:right;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.seats li .free{color:var(--dim);font-size:13px;font-style:normal}
+.seats li.nb .n{color:var(--amber)}
+.seats li.drop{background:rgba(242,166,72,.1)}
+.chip{appearance:none;border:1px solid var(--line);background:var(--night);border-radius:999px;padding:4px 9px;font-size:13px;color:var(--ink-soft);cursor:grab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--dim)}
+.chip.picked{border-color:var(--amber);color:var(--ink)}
+.chip.lift{opacity:.35}
+.nbline{margin:8px 0 0;color:var(--ink-soft);font-size:13px;min-height:20px}
+.tray{border-top:1px solid var(--line);padding-top:10px;transition:background .2s;border-radius:4px}
+.dock .tray{border-top:0;padding-top:2px}
+.tray.drop{background:rgba(242,166,72,.08)}
+.tray h4{margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tray .none{color:var(--dim);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.tools .btn{margin-top:0;padding:8px 16px;font-size:14px}
+.btn.off{opacity:.55}
+.ghostlink{appearance:none;background:none;border:0;padding:0;color:var(--dim);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gh{position:fixed;z-index:60;left:0;top:0;pointer-events:none;border:1px solid var(--amber);background:var(--night);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap;transform:translate(-50%,-140%);box-shadow:0 0 18px rgba(8,20,36,.8)}
+.toast{position:fixed;z-index:55;left:50%;top:calc(var(--top) + 30px + env(safe-area-inset-top,0px));transform:translate(-50%,-10px);opacity:0;background:var(--night);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--ink);transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100% - 40px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.vbtn{position:absolute;z-index:3;transform:translate(-50%,-100%);appearance:none;border:1px solid var(--amber);background:rgba(8,20,36,.88);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.vbtn:hover{background:rgba(8,20,36,.98)}
+.pin .seatbox{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+
 .pclone{position:fixed;z-index:3;transform-origin:0 0;will-change:transform}
 .pclone img{display:block;width:100%;height:100%;filter:brightness(1.35)}
 .L-pass video{transition:opacity .15s linear}
@@ -161,6 +214,9 @@ button{font:inherit;color:inherit}
   .planbox{position:relative;inset:auto;height:calc(var(--vh) * 3.2);width:calc(var(--vh) * 3.2 * 1.7778);margin-top:calc(var(--vh) * -1.12)}
   .big{left:50%;top:calc(var(--vt) + 28vw);width:64px;height:64px}
   body.plan .bar,body.view .bar{visibility:hidden}
+  .dock,body.plan .dock{display:none}
+  .count b{font-size:26px}
+  .vbtn{font-size:12px;padding:5px 11px}
   body.plan .panel,body.view .panel{bottom:0}
   .lng{gap:5px}
   .home{height:32px;padding:0 10px;font-size:12px}
@@ -171,7 +227,7 @@ button{font:inherit;color:inherit}
 
 <div class="stage">
   <div class="layer L-film on" id="Lfilm"><video id="v0" class="on" muted playsinline preload="auto" poster="media/poster.jpg"></video><video id="v1" muted playsinline preload="auto"></video></div>
-  <div class="layer L-plan" id="Lplan"><div class="planwrap" id="planwrap"><div class="planbox"><img id="planImg" src="media/plan_f.jpg" alt="" width="1920" height="1080"><svg id="svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg></div></div></div>
+  <div class="layer L-plan" id="Lplan"><div class="planwrap" id="planwrap"><div class="planbox" id="planbox"><img id="planImg" src="media/plan_f2.jpg" alt="" width="1920" height="1080"><svg id="svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg><button class="vbtn" id="vbtn" hidden></button></div></div></div>
   <div class="layer L-view" id="Lview"><img id="vImg" alt=""></div>
   <div class="layer L-pass" id="Lpass"><video id="pv" muted playsinline preload="auto"></video></div>
 </div>
@@ -180,6 +236,9 @@ button{font:inherit;color:inherit}
 <div class="lng" id="lng"><a class="home" id="home" href="https://pravdukhin.com/#interactive">← pravdukhin.com</a><button type="button" class="lsw" id="lsw" aria-haspopup="listbox" aria-expanded="false"><span id="lsc">RU</span><i class="cv"></i></button><div class="lsd" id="lsd" role="listbox"><button type="button" data-l="en" aria-pressed="false"><span class="k">EN</span>English<span class="ok">✓</span></button><button type="button" data-l="ru" aria-pressed="true"><span class="k">RU</span>Русский<span class="ok">✓</span></button></div></div>
 <ol class="ticks" id="ticks"></ol>
 <div class="panel"><div class="pin" id="pin" aria-live="polite"></div></div>
+<div class="dock" id="dock"></div>
+<div class="gh" id="gh" hidden></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="bar" id="bar"><button class="pp" id="pp" aria-label="Play"></button><div class="rail" id="rail"><u id="ld"></u><i id="fill"></i><b id="knob"></b></div><span class="tm" id="tm"></span></div>
 <button class="swh" id="swh"><i></i><span></span></button>
 <button class="big" id="big" hidden aria-label="Play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button>
@@ -195,7 +254,7 @@ var ST=small?[0]:[0,28,1285/24],N=ST.length;
 function segOf(t){var i=N-1;while(i>0&&t<ST[i])i--;return i}
 function segLen(i){return (i+1<N?ST[i+1]:TOTAL)-ST[i]}
 var BL=[];
-function url(i){return small?'media/film_m.mp4':'media/d'+i+'.mp4'}
+function url(i){return small?'media/film_m.mp4?v=21':'media/d'+i+'.mp4?v=21'}
 function src(i){return BL[i]||url(i)}
 var pfOn=false;
 function ldShow(){var c='rgba(232,236,241,.3)',R=[],k,g=[];
@@ -228,20 +287,20 @@ var CH=[
  {t:77.4,ru:{k:'Схема',l:'Схема зала',h:'От сцены к схеме',p:['Камера поднимается над залом, и он превращается в схему рассадки. На ней отмечены столы: с каждого можно посмотреть, как видно сцену.']},
        en:{k:'Plan',l:'Hall plan',h:'From the stage to the plan',p:['The camera rises above the hall and it turns into the seating plan. Tables are marked on it: from each one you can check the view of the stage.']}}
 ];
-var T={ru:{viewW:'вид на сцену',steps:['3D · репетиция','3D · мероприятие','Схема'],planL:'Схема зала',planH:'Выберите стол',planP:'Нажмите на выделенный стол: откроется вид на сцену с этого места.',again:'Смотреть 3D сначала',toPlan:'К схеме зала',back:'← К схеме',viewL:'Вид с места',note:'Рабочая демонстрация. Материалы проекта не для публикации.',tbl:'Стол',sw:'Листайте вверх',swPlan:'Назад в 3D',swView:'Назад к схеме'},
-       en:{viewW:'view of the stage',steps:['3D · rehearsal','3D · event','Plan'],planL:'Hall plan',planH:'Pick a table',planP:'Tap a highlighted table: the view of the stage from that seat will open.',again:'Watch the 3D again',toPlan:'To the hall plan',back:'← Back to the plan',viewL:'View from the seat',note:'Working demo. Project materials are not for publication.',tbl:'Table',sw:'Swipe up',swPlan:'Back to 3D',swView:'Back to the plan'}};
-/* столы с видами: координаты на плане 2800x632 поставлены по догадке, сверить с Юрием */
+var T={ru:{viewW:'вид на сцену',steps:['3D · репетиция','3D · мероприятие','Схема'],planL:'Схема зала',planH:'Пересадите гостя',planP:'Нажмите на стол. Имя перетащите на другой стол или нажмите на имя, а затем на стол.',viewsNote:'Столы с отметкой открывают вид на сцену с этого места.',seated:'гостей посажено',of:'из',tray:'Без места · {n}',trayEmpty:'Все гости рассажены. Сюда можно вернуть гостя без места.',seatsOf:'{a} из {b}',free:'свободно',pick:'Нажмите на имя, чтобы увидеть соседей.',nb:'Соседи: {a} и {b}',nb1:'Сосед: {a}',nb0:'Соседей пока нет',picked:'{name}: нажмите на стол или место',moved:'{name} → стол {n}',unseated:'{name} без места',full:'Стол {n} занят полностью',saveBtn:'Сохранить рассадку',savedBtn:'Рассадка сохранена',saveDone:'Рассадка сохранена в этом браузере',reset:'Вернуть исходную',resetDone:'Рассадка возвращена',goView:'Вид на сцену с этого стола →',vbtn:'Вид на сцену',noTable:'Нажмите на стол на схеме: появятся его гости.',listL:'Вид на сцену со столов',again:'Смотреть 3D сначала',toPlan:'К схеме зала',back:'← К схеме',viewL:'Вид с места',note:'Рабочая демонстрация. Материалы проекта не для публикации.',tbl:'Стол',sw:'Листайте вверх',swPlan:'Назад в 3D',swView:'Назад к схеме'},
+       en:{viewW:'view of the stage',steps:['3D · rehearsal','3D · event','Plan'],planL:'Hall plan',planH:'Move a guest',planP:'Tap a table. Drag a name to another table, or tap a name and then a table.',viewsNote:'Highlighted tables open the view of the stage from that seat.',seated:'guests seated',of:'of',tray:'No seat · {n}',trayEmpty:'Everyone is seated. Drop a guest here to remove their seat.',seatsOf:'{a} of {b}',free:'free',pick:'Tap a name to see the neighbours.',nb:'Neighbours: {a} and {b}',nb1:'Neighbour: {a}',nb0:'No neighbours yet',picked:'{name}: tap a table or a seat',moved:'{name} → table {n}',unseated:'{name} has no seat',full:'Table {n} is full',saveBtn:'Save seating',savedBtn:'Seating saved',saveDone:'Seating saved in this browser',reset:'Restore original',resetDone:'Seating restored',goView:'View of the stage from this table →',vbtn:'View of the stage',noTable:'Tap a table on the plan to see its guests.',listL:'Stage views from tables',again:'Watch the 3D again',toPlan:'To the hall plan',back:'← Back to the plan',viewL:'View from the seat',note:'Working demo. Project materials are not for publication.',tbl:'Table',sw:'Swipe up',swPlan:'Back to 3D',swView:'Back to the plan'}};
+function PV(k){return 'media/'+(matchMedia('(max-width:760px)').matches?'p2m_':'p2_')+k+'.mp4'}
 var TB=[
- {n:1,x:695.8,y:544.3,img:'media/v_A34.jpg',pass:'media/q_A34.mp4',back:'media/q_A34r.mp4',ru:'Стол A34',en:'Table A34'},
-{n:3,x:488.2,y:624.9,img:'media/v_A51.jpg',pass:'media/q_A51.mp4',back:'media/q_A51r.mp4',ru:'Стол A51',en:'Table A51'},
-{n:4,x:690.1,y:624.9,img:'media/v_A56.jpg',pass:'media/q_A56.mp4',back:'media/q_A56r.mp4',ru:'Стол A56',en:'Table A56'},
-{n:6,x:794.5,y:584.3,img:'media/v_A48.jpg',pass:'media/q_A48.mp4',back:'media/q_A48r.mp4',ru:'Стол A48',en:'Table A48'},
-{n:9,x:493.9,y:544.3,img:'media/v_A29.jpg',pass:'media/q_A29.mp4',back:'media/q_A29r.mp4',ru:'Стол A29',en:'Table A29'}
+ {n:1,x:695.8,y:544.3,img:'media/v2_A34.jpg',pass:PV('A34'),back:PV('A34r'),ru:'Стол A34',en:'Table A34'},
+{n:3,x:488.2,y:624.9,img:'media/v2_A51.jpg',pass:PV('A51'),back:PV('A51r'),ru:'Стол A51',en:'Table A51'},
+{n:4,x:690.1,y:624.9,img:'media/v2_A56.jpg',pass:PV('A56'),back:PV('A56r'),ru:'Стол A56',en:'Table A56'},
+{n:6,x:794.5,y:584.3,img:'media/v2_A48.jpg',pass:PV('A48'),back:PV('A48r'),ru:'Стол A48',en:'Table A48'},
+{n:9,x:493.9,y:544.3,img:'media/v2_A29.jpg',pass:PV('A29'),back:PV('A29r'),ru:'Стол A29',en:'Table A29'}
 ];
 
 var TBL=[[1,545.9,423.1],[2,586.5,423.1],[3,627.1,423.1],[4,667.7,423.1],[5,407.7,463.1],[6,447.7,463.7],[7,488.3,463.7],[8,529.0,463.7],[9,569.0,463.7],[10,609.6,463.7],[11,650.2,463.7],[12,690.2,463.7],[13,730.2,463.7],[14,771.4,463.7],[15,811.4,463.8],[16,389.5,504.3],[17,430.8,503.7],[18,470.8,503.7],[19,511.4,503.7],[20,552.0,503.7],[21,592.0,504.3],[22,632.7,503.7],[23,673.3,503.7],[24,713.3,503.7],[25,753.9,503.7],[26,794.5,504.3],[27,413.3,544.3],[28,453.3,544.3],[29,493.9,544.3],[30,534.5,544.3],[31,575.1,544.3],[32,615.1,544.3],[33,655.8,544.3],[34,695.8,544.3],[35,736.4,543.7],[36,777.0,544.3],[37,817.0,544.3],[38,389.5,584.3],[39,430.7,584.3],[40,470.7,584.3],[41,511.4,584.3],[42,552.0,584.3],[43,592.0,584.3],[44,632.6,584.3],[45,673.2,584.3],[46,713.2,584.3],[47,753.9,584.3],[48,794.5,584.3],[49,406.9,624.9],[50,447.6,624.9],[51,488.2,624.9],[52,528.8,624.9],[53,569.5,624.9],[54,609.5,624.3],[55,650.1,624.9],[56,690.1,624.9],[57,730.7,624.9],[58,771.3,624.3],[59,811.3,624.9],[60,545.7,664.9],[61,667.6,664.9],[62,707.6,664.9],[63,748.2,665.5],[64,1273.8,423.2],[65,1313.8,423.2],[66,1354.4,423.2],[67,1094.5,463.8],[68,1134.5,463.8],[69,1175.7,463.8],[70,1215.7,463.8],[71,1256.3,463.8],[72,1296.9,463.8],[73,1336.9,463.8],[74,1377.5,463.2],[75,1418.1,463.8],[76,1458.1,463.8],[77,1498.7,463.8],[78,1077.6,503.8],[79,1117.6,503.8],[80,1158.2,503.8],[81,1198.8,503.8],[82,1238.8,503.8],[83,1279.4,503.8],[84,1320.0,504.4],[85,1360.0,503.8],[86,1400.6,503.8],[87,1441.3,503.8],[88,1481.9,503.8],[89,1100.1,544.4],[90,1140.7,544.4],[91,1181.3,544.4],[92,1221.3,544.4],[93,1261.9,543.8],[94,1302.5,544.4],[95,1342.5,544.4],[96,1383.1,543.8],[97,1423.8,543.8],[98,1463.7,544.4],[99,1077.6,584.3],[100,1117.6,584.3],[101,1157.6,584.3],[102,1198.2,584.3],[103,1238.8,584.4],[104,1279.4,584.4],[105,1319.4,584.4],[106,1360.0,584.4],[107,1400.6,584.4],[108,1441.2,584.4],[109,1481.9,584.4],[110,1094.4,624.9],[111,1134.4,624.9],[112,1175.7,624.9],[113,1215.7,625.0],[114,1256.3,625.0],[115,1296.9,624.3],[116,1336.9,625.0],[117,1377.5,625.0],[118,1418.1,625.0],[119,1458.1,625.0],[120,1498.7,625.0],[121,1151.9,664.9],[122,1192.5,664.9],[123,1233.2,664.9],[124,1273.8,665.6],[125,1313.8,664.9],[126,1354.4,664.9]];
 function lang(){return (document.documentElement.lang||'ru').slice(0,2)==='en'?'en':'ru'}
-function tt(k){return T[lang()][k]}
+function tt(k,v){var x=T[lang()][k];if(v)for(var q in v)x=String(x).split('{'+q+'}').join(v[q]);return x}
 
 /* ---------- плеер из отрезков ---------- */
 var V=[$('v0'),$('v1')],act=0,seg=-1,mode='film',ch=-1,cur=null,ended=false,drag=false,pos=null,wantSeg=-1;
@@ -294,7 +353,7 @@ function scrub(d){var t=gt()+d;if(t>=TOTAL-0.06&&d>0){toPlan();return}seek(t,fal
 var wAcc=0,wT=0,pAcc=0,pT=0;
 window.addEventListener('wheel',function(e){
   if(e.target.closest&&e.target.closest('#lng'))return;
-  var pin=e.target.closest&&e.target.closest('#pin');
+  var pin=e.target.closest&&e.target.closest('#pin,#dock');
   var dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1),now=Date.now();
   if(mode==='view')return;
   if(mode==='plan'){if(pin&&pin.scrollHeight>pin.clientHeight+4)return;e.preventDefault();if(now-pT>500)pAcc=0;pT=now;if(dy<0){pAcc-=dy;if(pAcc>150){pAcc=0;toFilm(TOTAL-0.4,false)}}return}
@@ -303,9 +362,9 @@ window.addEventListener('wheel',function(e){
   scrub(dy*0.012);
 },{passive:false});
 var ts=null;
-document.addEventListener('touchstart',function(e){ts=null;var t=e.target;if(!t.closest||e.touches.length!==1)return;if(t.closest('#rail,#lng,#pp,#swh,#big,a,nav,header,[class*=pvn]'))return;
+document.addEventListener('touchstart',function(e){ts=null;var t=e.target;if(!t.closest||e.touches.length!==1)return;if(t.closest('#rail,#lng,#pp,#swh,#big,a,nav,header,[class*=pvn],.chip,#dock'))return;
   ts={y:e.touches[0].clientY,x:e.touches[0].clientX,acc:0,dir:0,top:!t.closest('#pin')||$('pin').scrollTop<=0}},{passive:true});
-document.addEventListener('touchmove',function(e){if(!ts)return;var c=e.touches[0],d=ts.y-c.clientY,dx=c.clientX-ts.x;
+document.addEventListener('touchmove',function(e){if(gd&&gd.on){e.preventDefault();return}if(!ts)return;var c=e.touches[0],d=ts.y-c.clientY,dx=c.clientX-ts.x;
   if(!ts.dir){if(Math.abs(d)<6&&Math.abs(dx)<6)return;ts.dir=Math.abs(d)>=Math.abs(dx)?1:2}
   if(ts.dir!==1)return;
   if(mode!=='film'){if(!ts.top||d>0)return;e.preventDefault();if(-d>70){ts=null;if(mode==='view')back();else toFilm(TOTAL-0.4,false)}return}
@@ -331,14 +390,20 @@ function tick(){
 
 /* ---------- панель текста ---------- */
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function planHTML(){var a=seatedCount();
+  var h='<p class="lbl">'+tt('planL')+'</p><h2>'+tt('planH')+'</h2>'+
+    '<div class="count"><b>'+a+' '+tt('of')+' '+guests.length+'</b><span>'+tt('seated')+'</span></div>'+
+    '<p class="hint">'+tt('planP')+'</p><p class="hint eyeNote"><i></i><span>'+tt('viewsNote')+'</span></p>';
+  if(small)h+='<div class="seatbox">'+seatHTML()+'</div><p class="lbl" style="margin-top:22px">'+tt('listL')+'</p>'+'<ul class="tl">'+TB.map(function(b){return '<li><button data-t="'+b.n+'"><b>'+esc(b.en.replace('Table ',''))+'</b>'+tt('viewW')+'</button></li>'}).join('')+'</ul>'+'<button class="btn" data-a="film">'+tt('again')+'</button><p class="note">'+tt('note')+'</p>';
+  return h}
 function html(){
   var L=lang();
   if(mode==='film'){var c=CH[ch<0?0:ch][L];return '<p class="lbl">'+esc(c.l)+'</p><h2>'+esc(c.h)+'</h2>'+c.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'<button class="btn" data-a="plan">'+tt('toPlan')+' ↓</button>'}
   if(mode==='view'&&cur){return '<p class="lbl">'+tt('viewL')+'</p><h2>'+esc(cur[L])+'</h2><button class="btn" data-a="plan">'+tt('back')+'</button>'}
-  return '<p class="lbl">'+tt('planL')+'</p><h2>'+tt('planH')+'</h2><p>'+tt('planP')+'</p><ul class="tl">'+TB.map(function(b){return '<li><button data-t="'+b.n+'"><b>'+esc(b.en.replace('Table ',''))+'</b>'+tt('viewW')+'</button></li>'}).join('')+'</ul><button class="btn" data-a="film">'+tt('again')+'</button><p class="note">'+tt('note')+'</p>';
+  return planHTML();
 }
 var swT=0;
-function panel(now){var p=$('pin');clearTimeout(swT);if(now){p.innerHTML=html();p.classList.remove('sw');ticks();return}p.classList.add('sw');swT=setTimeout(function(){p.innerHTML=html();p.scrollTop=0;p.classList.remove('sw')},300);ticks()}
+function panel(now){var p=$('pin');clearTimeout(swT);dock();if(now){p.innerHTML=html();p.classList.remove('sw');ticks();return}p.classList.add('sw');swT=setTimeout(function(){p.innerHTML=html();p.scrollTop=0;p.classList.remove('sw')},300);ticks()}
 $('pin').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.a==='plan')(mode==='view'?back():toPlan());else if(b.dataset.a==='film')toFilm(0,true);else if(b.dataset.t)openView(+b.dataset.t)});
 
 var EV=53.5; /* с этого времени зал с гостями */
@@ -351,7 +416,8 @@ function show(id){['Lfilm','Lplan','Lview','Lpass'].forEach(function(x){$(x).cla
 function cut(id){var L=['Lfilm','Lplan','Lview','Lpass'];L.forEach(function(x){$(x).style.transition='none'});show(id);void $(id).offsetWidth;L.forEach(function(x){$(x).style.transition=''})}
 function under(id){var e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';show(id)}
 function toFilm(t,play){mode='film';ch=-1;show('Lfilm');seek(t||0,play!==false);icon()}
-function toPlan(){A().pause();if(PB!==2){PB=0;$('pv').pause()}$('big').hidden=true;pos=null;mode='plan';cur=null;if($('Lpass').classList.contains('on'))under('Lplan');else show('Lplan');marks();panel();icon();if(small){var w=$('planwrap');requestAnimationFrame(function(){w.scrollLeft=w.scrollWidth*0.55})}}
+function toPlan(){var fromV=mode==='view';A().pause();if(PB!==2){PB=0;$('pv').pause()}$('big').hidden=true;pos=null;mode='plan';cur=null;if($('Lpass').classList.contains('on'))under('Lplan');else show('Lplan');marks();panel();icon();if(small&&!fromV)centrePlan();requestAnimationFrame(placeDock)}
+function centrePlan(){var w=$('planwrap');function c(){w.scrollLeft=Math.max(0,(w.scrollWidth-w.clientWidth)/2)}c();requestAnimationFrame(c);setTimeout(c,120);setTimeout(c,500)}
 function vbox(){var W=innerWidth,H=innerHeight;if(small){var cs=getComputedStyle(document.documentElement),r=$('vImg').getBoundingClientRect();return {x:0,y:r.top||parseFloat(cs.getPropertyValue('--top'))||56,w:W,h:W*0.5625}}return {x:0,y:0,w:W,h:H}}
 function mtx(c){var r=$('planImg').getBoundingClientRect(),v=vbox(),k=Math.max(v.w/1280,v.h/720),ox=v.x+(v.w-1280*k)/2,oy=v.y+(v.h-720*k)/2,A=c.a,s1=2800/r.width/0.8;
   var M=[k*A[0][0]*s1,k*A[1][0]*s1,k*A[0][1]*s1,k*A[1][1]*s1],tx=ox+k*(A[0][0]*180+A[0][1]*690+A[0][2]),ty=oy+k*(A[1][0]*180+A[1][1]*690+A[1][2]);
@@ -371,12 +437,107 @@ function back(){var c=cur;if(mode!=='view'||!c||!c.back||PB){toPlan();return}PB=
   vidReady(v,c.back,function(){if(PB!==2)return;v.style.opacity=1;cut('Lpass');v.playbackRate=RATE;var p=v.play();if(p&&p.catch)p.catch(function(){PB=0;toPlan()})});
   v.onended=function(){if(PB!==2)return;PB=0;toPlan()}}
 $('Lpass').addEventListener('click',function(){if(PB===1){$('pv').pause();endIn(cur)}else if(PB===2){$('pv').pause();PB=0;toPlan()}});
-function marks(){var o='<text class="half" x="233.9" y="542.4">A</text><text class="half" x="1696.2" y="542.6">B</text>';
-  TBL.forEach(function(t){var v=TB.filter(function(b){return Math.abs(b.x-t[1])<4&&Math.abs(b.y-t[2])<4})[0];
-    if(v)o+='<g class="mk'+(cur&&cur.n===v.n?' on':'')+'" data-t="'+v.n+'"><circle class="h" cx="'+t[1]+'" cy="'+t[2]+'" r="24"/><circle class="r" cx="'+t[1]+'" cy="'+t[2]+'" r="17.5"/><text x="'+t[1]+'" y="'+(t[2]+1)+'">'+t[0]+'</text></g>';
-    else o+='<g class="tb"><circle cx="'+t[1]+'" cy="'+t[2]+'" r="14.5"/><text x="'+t[1]+'" y="'+(t[2]+1)+'">'+t[0]+'</text></g>'});
-  $('svg').innerHTML=o}
-$('svg').addEventListener('click',function(e){var g=e.target.closest('.mk');if(g)openView(+g.dataset.t)});
+
+/* ---------- рассадка: гости вымышлены ---------- */
+var SEATS=10,NG=1100,STORE='demo-seating-kl1100';
+function tName(n){return (n<=63?'A':'B')+n}
+TB.forEach(function(b){var q=TBL.filter(function(t){return Math.abs(b.x-t[1])<4&&Math.abs(b.y-t[2])<4})[0];b.t=q?q[0]:null});
+function viewOf(n){if(n==null)return null;for(var i=0;i<TB.length;i++)if(TB[i].t===n)return TB[i];return null}
+var NM={ruM:['Александр','Дмитрий','Максим','Сергей','Андрей','Алексей','Артём','Илья','Кирилл','Михаил','Никита','Матвей','Роман','Егор','Арсений','Иван','Денис','Евгений','Тимофей','Владимир','Павел','Глеб','Антон','Олег','Николай','Фёдор','Георгий','Лев','Марк','Вадим'],
+ ruF:['Анна','Мария','Елена','Ольга','Наталья','Екатерина','Татьяна','Ирина','Светлана','Юлия','Анастасия','Дарья','Алина','Вера','Полина','Ксения','Софья','Виктория','Надежда','Марина','Евгения','Алиса','Вероника','Людмила','Кристина','Валерия','Елизавета','Тамара','Нина','Диана'],
+ ruS:['Иванов','Смирнов','Кузнецов','Попов','Васильев','Петров','Соколов','Михайлов','Новиков','Фёдоров','Морозов','Волков','Алексеев','Лебедев','Семёнов','Егоров','Павлов','Козлов','Степанов','Николаев','Орлов','Андреев','Макаров','Никитин','Захаров','Зайцев','Соловьёв','Борисов','Яковлев','Григорьев','Романов','Воробьёв','Сергеев','Кузьмин','Фролов','Александров','Дмитриев','Королёв','Гусев','Киселёв','Ильин','Максимов','Поляков','Сорокин','Виноградов','Ковалёв','Белов','Медведев','Антонов','Тарасов','Жуков','Баранов','Филиппов','Комаров','Давыдов','Беляев','Герасимов','Богданов','Осипов','Сидоров','Матвеев','Титов','Марков','Миронов','Крылов','Куликов','Карпов','Власов','Мельников','Денисов','Гаврилов','Тихонов','Казаков','Афанасьев','Данилов','Савельев','Тимофеев','Фомин','Чернов','Абрамов','Мартынов','Ефимов','Федотов','Щербаков','Назаров','Калинин','Исаев','Чернышёв','Быков','Маслов','Родионов','Коновалов','Лазарев','Воронин','Климов','Филатов','Пономарёв','Голубев','Кудрявцев','Прохоров','Наумов','Потапов','Журавлёв','Овчинников','Трофимов','Леонов','Соболев','Ермаков','Колесников','Гончаров','Емельянов','Никифоров','Грачёв','Котов','Гришин','Ефремов','Архипов','Громов','Кириллов','Малышев','Панов','Моисеев','Румянцев','Акимов','Кондратьев','Бирюков','Горбунов','Анисимов','Ерёмин','Тихомиров','Галкин','Лукьянов','Михеев','Скворцов','Юдин','Белоусов','Нестеров','Симонов','Прокофьев','Харитонов','Князев','Цветков','Левин','Митрофанов','Воронцов','Аксёнов','Софронов','Мальцев','Логинов','Горшков','Савин','Краснов','Майоров','Демидов','Елисеев','Рыбаков','Сафонов','Плотников','Дёмин','Хохлов','Фадеев','Молчанов','Игнатов','Литвинов','Ершов','Ушаков','Дементьев','Рябов','Мухин','Калашников','Леонтьев','Лобанов','Кузин','Корнилов','Евдокимов','Бородин','Платонов','Некрасов','Балашов','Бобров','Жданов','Блинов','Игнатьев','Коротков','Муравьёв','Крюков','Беляков','Богомолов','Дроздов','Лавров','Зуев','Петухов','Ларин','Никулин','Серов','Терентьев','Зотов','Устинов','Фокин','Самойлов','Константинов','Сахаров','Шишкин','Самсонов','Черкасов','Чистяков','Носов','Спиридонов','Карасёв','Авдеев','Воронов','Зверев','Владимиров','Селезнёв','Нечаев','Кудряшов','Седов','Фирсов','Андрианов','Панин','Головин','Терехов','Ульянов','Шестаков','Агеев','Никонов','Селиванов','Баженов','Гордеев','Кожевников','Пахомов','Зимин','Костин','Широков','Филимонов','Ларионов','Овсянников','Сазонов','Суворов','Нефёдов','Корнеев','Трифонов','Булгаков','Сысоев','Князьков','Субботин','Шилов','Шевелёв'],
+ enF:['Aisha','Wei','Arjun','Sofia','Daniel','Mei','Hana','Omar','Lucas','Priya','Ethan','Nadia','Kenji','Leila','Marco','Yuki','Rahul','Chloe','Farid','Grace','Ivan','Julia','Karim','Lina','Mateo','Nora','Oscar','Rania','Samuel','Tara','Victor','Zara','Adam','Bella','Chen','Dina','Elena','Faisal','Hiro','Iris','Jonas','Kavya','Liam','Maya','Nikhil','Olivia','Paolo','Rina','Stefan','Thea','Umar','Vera','Xin','Yara','Zain','Amir','Clara','David','Emma','Felix'],
+ enS:['Tan','Lim','Wong','Rahman','Kumar','Lee','Chen','Ng','Ibrahim','Singh','Costa','Keller','Haddad','Novak','Ito','Rossi','Fischer','Nair','Ong','Ali','Garcia','Moreau','Sato','Ahmad','Chua','Teo','Ismail','Menon','Weber','Dubois','Silva','Park','Kim','Yusof','Hassan','Lau','Goh','Pillai','Martin','Romano','Varga','Berg','Holm','Petrov','Ortiz','Khan','Aziz','Sharma','Mori','Brandt']};
+function rng(sd){return function(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296}}
+var guests=[],G={},st0={},at={};
+(function(){var R=rng(1100),pk=function(a){return a[Math.floor(R()*a.length)]},used={},usedE={};
+  function fem(sn){return /(ов|ев|ёв|ин|ын)$/.test(sn)?sn+'а':sn}
+  for(var id=1;id<=NG;id++){var f=R()<.5,ru,en,k=0;
+    do{ru=pk(f?NM.ruF:NM.ruM)+' '+(f?fem(pk(NM.ruS)):pk(NM.ruS));k++}while(used[ru]&&k<50);used[ru]=1;k=0;
+    do{en=pk(NM.enF)+' '+pk(NM.enS);k++}while(usedE[en]&&k<50);usedE[en]=1;
+    var g={id:id,ru:ru,en:en};guests.push(g);G[id]=g}
+  /* свободные места: 1260 мест, 1094 гостя за столами, 6 без места */
+  var nT=TBL.length,free=nT*SEATS-(NG-6),fr={};TBL.forEach(function(t){fr[t[0]]=0});
+  while(free>0){var t=TBL[Math.floor(R()*nT)][0];if(fr[t]<3){fr[t]++;free--}}
+  var gi=0;TBL.forEach(function(t){var n=t[0],empty={};while(Object.keys(empty).length<fr[n])empty[Math.floor(R()*SEATS)]=1;
+    for(var q=0;q<SEATS;q++)if(!empty[q]&&gi<NG-6){st0[guests[gi].id]=[n,q];gi++}});
+  guests.forEach(function(g){if(!st0[g.id])st0[g.id]=null})})();
+function loadState(){var sv=null;try{sv=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){}guests.forEach(function(g){at[g.id]=st0[g.id]?st0[g.id].slice():null});if(sv&&sv.v===1)for(var id in sv.at)if(G[id])at[id]=sv.at[id]}
+loadState();
+var curTable=null,picked=null,svState=0,supp=false;
+function seatMap(){var m={};for(var id in at){var p=at[id];if(p)m[p[0]*100+p[1]]=+id}return m}
+var SM=seatMap();
+function occupant(n,s){var v=SM[n*100+s];return v==null?null:v}
+function seatsOf(n){var r=[];for(var q=0;q<SEATS;q++)r.push(occupant(n,q));return r}
+function name(id){return G[id][lang()]||G[id].ru}
+function seatedCount(){var c=0;for(var id in at)if(at[id])c++;return c}
+function neighborsOf(id){if(!id||!at[id])return[];var n=at[id][0],q=at[id][1];return[[n,(q+SEATS-1)%SEATS],[n,(q+1)%SEATS]]}
+function nbText(){if(!picked)return tt('pick');if(!at[picked])return tt('picked',{name:name(picked)});
+  var ids=neighborsOf(picked).map(function(q){return occupant(q[0],q[1])}).filter(function(x){return x!=null});
+  if(ids.length===2)return tt('nb',{a:name(ids[0]),b:name(ids[1])});if(ids.length===1)return tt('nb1',{a:name(ids[0])});return tt('nb0')}
+function chipHTML(id){return '<button class="chip'+(id===picked?' picked':'')+'" data-g="'+id+'">'+esc(name(id))+'</button>'}
+function cardHTML(){
+  if(curTable==null)return '<div class="card"><p class="hint" style="margin:4px 0 0">'+tt('noTable')+'</p></div>';
+  var n=curTable,occ=seatsOf(n),cnt=occ.filter(function(x){return x!=null}).length,nb=neighborsOf(picked),v=viewOf(n);
+  var h='<div class="card"><div class="ch"><h3>'+tt('tbl')+' '+tName(n)+'</h3><span class="c">'+tt('seatsOf',{a:cnt,b:SEATS})+'</span>'+(v?'<button class="alink" data-t="'+v.n+'">'+tt('goView')+'</button>':'')+'</div><ol class="seats">';
+  occ.forEach(function(id,q){var isNb=nb.some(function(x){return x[0]===n&&x[1]===q});h+='<li data-s="'+q+'"'+(isNb?' class="nb"':'')+'><span class="n">'+(q+1)+'</span>'+(id!=null?chipHTML(id):'<i class="free">'+tt('free')+'</i>')+'</li>'});
+  return h+'</ol><p class="nbline">'+esc(nbText())+'</p></div>'}
+function trayHTML(){var fr=guests.filter(function(g){return !at[g.id]});
+  return '<div class="tray" id="tray"><h4>'+tt('tray',{n:fr.length})+'</h4><div class="chips">'+(fr.length?fr.map(function(g){return chipHTML(g.id)}).join(''):'<span class="none">'+tt('trayEmpty')+'</span>')+'</div></div>'}
+function toolsHTML(){return '<div class="tools"><button class="btn'+(svState===1?'':' off')+'" data-a="save">'+tt(svState===2?'savedBtn':'saveBtn')+'</button><button class="ghostlink" data-a="reset">'+tt('reset')+'</button>'+(small?'':'<button class="ghostlink" data-a="film">'+tt('again')+'</button>')+'</div>'}
+function seatHTML(){return small?cardHTML()+trayHTML()+toolsHTML():'<div>'+cardHTML()+'</div><div>'+trayHTML()+toolsHTML()+'</div>'}
+function dock(){var d=$('dock');if(small||mode!=='plan'){d.innerHTML='';return}d.innerHTML=seatHTML();placeDock()}
+function placeDock(){var d=$('dock');if(small||mode!=='plan'||!d.firstChild)return;var svg=$('svg'),M=svg.getScreenCTM();if(!M)return;var p=svg.createSVGPoint();p.x=0;p.y=722;var hb=p.matrixTransform(M).y;
+  var bt=$('bar').getBoundingClientRect().top,bot=innerHeight-bt+8,top=hb+12;
+  d.style.top='auto';d.style.bottom=bot+'px';d.style.maxHeight=Math.max(150,innerHeight-bot-top)+'px'}
+function placeV(){var b=$('vbtn'),v=viewOf(curTable);if(!v||mode!=='plan'){b.hidden=true;return}var t=TBL.filter(function(x){return x[0]===curTable})[0],svg=$('svg'),M=svg.getScreenCTM(),pb=$('planbox').getBoundingClientRect();if(!M||!t){b.hidden=true;return}
+  var p=svg.createSVGPoint();p.x=t[1];p.y=t[2]-28;var q=p.matrixTransform(M);b.textContent=tt('vbtn');b.dataset.t=v.n;b.style.left=(q.x-pb.left)+'px';b.style.top=(q.y-pb.top)+'px';b.hidden=false}
+function refreshSeat(){SM=seatMap();marks();if(mode!=='plan')return;var p=$('pin'),st=p.scrollTop;p.innerHTML=html();p.scrollTop=st;var d=$('dock'),ds=d.scrollTop;dock();d.scrollTop=ds}
+function changed(){svState=1;refreshSeat()}
+function flash(n){}
+function onTable(n){if(picked&&(!at[picked]||at[picked][0]!==n)){if(seatsOf(n).indexOf(null)>=0){moveToTable(picked,n);return}toast(tt('full',{n:tName(n)}));return}curTable=n;picked=null;refreshSeat();if(small){var p=$('pin'),b=p.querySelector('.seatbox');if(b)p.scrollTo({top:b.offsetTop-10,behavior:'smooth'})}}
+function moveToTable(id,n){var q=seatsOf(n).indexOf(null);if(q<0){toast(tt('full',{n:tName(n)}));return}at[id]=[n,q];picked=id;curTable=n;changed();toast(tt('moved',{name:name(id),n:tName(n)}))}
+function moveToSeat(id,n,q){var o=occupant(n,q);if(o===id)return;var from=at[id]?at[id].slice():null;at[id]=[n,q];if(o!=null)at[o]=from;picked=id;changed();toast(tt('moved',{name:name(id),n:tName(n)}))}
+function unseat(id){if(!at[id])return;at[id]=null;picked=null;changed();toast(tt('unseated',{name:name(id)}))}
+function resetAll(){guests.forEach(function(g){at[g.id]=st0[g.id]?st0[g.id].slice():null});picked=null;try{localStorage.removeItem(STORE)}catch(e){}svState=0;refreshSeat();toast(tt('resetDone'))}
+function saveAll(){try{localStorage.setItem(STORE,JSON.stringify({v:1,at:at}))}catch(e){}svState=2;refreshSeat();toast(tt('saveDone'))}
+var toT=null;function toast(x){var e=$('toast');e.textContent=x;e.classList.add('on');clearTimeout(toT);toT=setTimeout(function(){e.classList.remove('on')},2200)}
+/* перетаскивание имени */
+var gd=null,gh=$('gh');
+function targetAt(x,y){var e=document.elementFromPoint(x,y);if(!e)return null;var li=e.closest('.seats li');if(li&&curTable!=null)return{kind:'seat',n:curTable,s:+li.dataset.s,el:li};
+  var tr=e.closest('.tray');if(tr)return{kind:'tray',el:tr};var g=e.closest('#svg g[data-n]');if(g)return{kind:'table',n:+g.dataset.n,el:g};return null}
+function clearDrop(){document.querySelectorAll('.drop').forEach(function(x){x.classList.remove('drop')})}
+function showDrop(t){clearDrop();if(t&&t.el)t.el.classList.add('drop')}
+document.addEventListener('pointerdown',function(e){var c=e.target.closest&&e.target.closest('.chip');if(!c)return;if(e.pointerType!=='touch')e.preventDefault();
+  gd={id:+c.dataset.g,x:e.clientX,y:e.clientY,on:false,chip:c,touch:e.pointerType==='touch',timer:null};
+  if(gd.touch)gd.timer=setTimeout(function(){if(gd&&!gd.on)beginDrag()},220)});
+function beginDrag(){gd.on=true;ts=null;gh.textContent=name(gd.id);gh.hidden=false;gh.style.left=gd.x+'px';gh.style.top=gd.y+'px';gd.chip.classList.add('lift');try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+document.addEventListener('pointermove',function(e){if(!gd)return;var d=Math.hypot(e.clientX-gd.x,e.clientY-gd.y);
+  if(!gd.on){if(gd.touch){if(d>8){clearTimeout(gd.timer);gd=null}return}if(d>6)beginDrag();else return}
+  gh.style.left=e.clientX+'px';gh.style.top=e.clientY+'px';showDrop(targetAt(e.clientX,e.clientY))});
+document.addEventListener('pointerup',function(e){if(!gd)return;var d=gd;gd=null;clearTimeout(d.timer);if(!d.on)return;gh.hidden=true;d.chip.classList.remove('lift');clearDrop();
+  var t=targetAt(e.clientX,e.clientY);if(t&&t.kind==='table')moveToTable(d.id,t.n);else if(t&&t.kind==='seat')moveToSeat(d.id,t.n,t.s);else if(t&&t.kind==='tray')unseat(d.id);
+  supp=true;setTimeout(function(){supp=false},0)});
+document.addEventListener('pointercancel',function(){if(gd){clearTimeout(gd.timer);if(gd.on){gh.hidden=true;gd.chip.classList.remove('lift');clearDrop()}gd=null}});
+document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.chip'))e.preventDefault()});
+document.addEventListener('click',function(e){if(supp||mode!=='plan')return;var a=e.target.closest('[data-a]');
+  if(a&&a.dataset.a==='save'){saveAll();return}if(a&&a.dataset.a==='reset'){resetAll();return}
+  if(a&&a.dataset.a==='film'&&e.target.closest('#dock')){toFilm(0,true);return}
+  var dt=e.target.closest('#dock [data-t]');if(dt){openView(+dt.dataset.t);return}
+  var c=e.target.closest('.chip');if(c){var id=+c.dataset.g;picked=picked===id?null:id;if(picked&&at[picked])curTable=at[picked][0];refreshSeat();if(picked&&!at[picked])toast(tt('picked',{name:name(picked)}));return}
+  var li=e.target.closest('.seats li');if(li&&picked&&curTable!=null){moveToSeat(picked,curTable,+li.dataset.s);return}
+  if(e.target.closest('.tray')&&picked&&at[picked])unseat(picked)});
+window.addEventListener('resize',function(){placeDock();placeV()});
+function marks(){var o='<text class="half" x="233.9" y="542.4">A</text><text class="half" x="1696.2" y="542.6">B</text>',me=picked&&at[picked]?at[picked][0]:null;
+  TBL.forEach(function(t){var n=t[0],v=viewOf(n),c=(v?'mk':'tb')+(n===curTable?' on':'')+(n===me&&n!==curTable?' me':'')+(seatsOf(n).indexOf(null)<0?' full':'');
+    o+='<g class="'+c+'" data-n="'+n+'"><circle class="hit" cx="'+t[1]+'" cy="'+t[2]+'" r="20"/>';
+    if(v)o+='<circle class="h" cx="'+t[1]+'" cy="'+t[2]+'" r="24"/><circle class="r" cx="'+t[1]+'" cy="'+t[2]+'" r="17.5"/><text x="'+t[1]+'" y="'+(t[2]+1)+'">'+n+'</text>';
+    else o+='<circle class="ring" cx="'+t[1]+'" cy="'+t[2]+'" r="18.5"/><circle class="c" cx="'+t[1]+'" cy="'+t[2]+'" r="14.5"/><text x="'+t[1]+'" y="'+(t[2]+1)+'">'+n+'</text>';
+    o+='</g>'});
+  $('svg').innerHTML=o;$('svg').classList.toggle('pk',!!picked);placeV()}
+$('planwrap').addEventListener('scroll',function(){placeV()},{passive:true});
+$('svg').addEventListener('click',function(e){if(supp)return;var g=e.target.closest('g[data-n]');if(g)onTable(+g.dataset.n)});
+$('vbtn').addEventListener('click',function(e){e.stopPropagation();var v=viewOf(curTable);if(v)openView(v.n)});
 $('Lview').addEventListener('click',function(){back()});
 $('vImg').addEventListener('error',function(){if(mode==='view')toPlan()});
 document.addEventListener('keydown',function(e){if(e.key===' '&&mode==='film'){e.preventDefault();if(playing())stop();else start()}if((e.key==='ArrowRight'||e.key==='ArrowDown')&&mode==='film'){var pl=playing();seek(gt()+5,pl)}if((e.key==='ArrowLeft'||e.key==='ArrowUp')&&mode==='film'){var pl2=playing();seek(gt()-5,pl2)}if(e.key==='Escape'&&mode==='view')back()});
@@ -392,7 +553,7 @@ $('lng').addEventListener('click',function(e){var b=e.target.closest('button');i
 document.addEventListener('pointerdown',function(e){if(!e.target.closest||!e.target.closest('#lng'))lsOpen(false)});
 new MutationObserver(applyLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 ch=0;applyLang();icon();
-if(location.hash==='#plan'){seek(TOTAL-0.4,false);toPlan()}else seek(0,true);
+if(location.hash==='#plan'){seek(TOTAL-0.4,false);toPlan();if(small)$('planImg').addEventListener('load',centrePlan)}else seek(0,true);
 requestAnimationFrame(tick);
 })();
 </script>
