@@ -249,6 +249,11 @@ ul.tl.zl li{margin:0}
 ul.tl.zl button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;appearance:none;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;font:inherit;font-size:14px;color:var(--ink-soft);cursor:pointer}
 ul.tl.zl button b{color:var(--amber);font-weight:500;min-width:14px}
 ul.tl.zl button:hover{color:var(--ink)}
+.rail s em{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:13px;color:var(--ink-soft);text-shadow:0 1px 10px rgba(8,20,36,.95);pointer-events:none}
+.rail s.first em{left:-2px;transform:none}
+.rail s.end em{left:auto;right:-2px;transform:none}
+.rail s.cur em{color:var(--ink)}
+@media (max-width:760px){.rail s em{display:none;font-size:12px}.rail s.cur em{display:block}}
 </style>
 </head>
 <body>
@@ -384,7 +389,7 @@ document.addEventListener('touchmove',function(e){if(gd&&gd.on){e.preventDefault
 document.addEventListener('touchend',function(){ts=null});
 
 /* ---------- шкала ---------- */
-function buildRail(){var r=$('rail');r.querySelectorAll('s').forEach(function(e){e.remove()});CH.forEach(function(c,i){var s=document.createElement('s');s.style.left=(c.t/TOTAL*100)+'%';s.title=c[lang()].k;r.appendChild(s)});var e=document.createElement('s');e.className='end';e.style.left='100%';e.title=tt('steps')[1];r.appendChild(e)}
+function buildRail(){var r=$('rail');r.querySelectorAll('s').forEach(function(e){e.remove()});CH.forEach(function(c,i){var s=document.createElement('s');s.style.left=(c.t/TOTAL*100)+'%';s.innerHTML='<em>'+esc(c[lang()].k)+'</em>';if(!i)s.className='first';r.appendChild(s)});var e=document.createElement('s');e.className='end';e.style.left='100%';e.innerHTML='<em>'+esc(tt('steps')[1])+'</em>';r.appendChild(e)}
 function fmt(t){t=Math.floor(t);return Math.floor(t/60)+':'+(t%60<10?'0':'')+(t%60)}
 function railT(e){var b=$('rail').getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*TOTAL}
 var wasPlay=true;$('rail').addEventListener('pointerdown',function(e){drag=true;$('rail').setPointerCapture(e.pointerId);if(mode!=='film'){wasPlay=true;toFilm(railT(e),false)}else{wasPlay=playing();stop();seek(railT(e),false)}});
@@ -393,7 +398,7 @@ $('rail').addEventListener('pointerup',function(){if(drag){drag=false;if(wasPlay
 function tick(){
   var t=mode==='film'?gt():TOTAL,p=t/TOTAL*100;
   $('fill').style.width=p+'%';$('knob').style.left=p+'%';$('tm').textContent=fmt(t)+' / '+fmt(TOTAL);
-  var ss=$('rail').querySelectorAll('s');for(var i=0;i<ss.length;i++)ss[i].classList.toggle('done',i<CH.length?CH[i].t<=t:t>=TOTAL-0.05);
+  var ss=$('rail').querySelectorAll('s');var cu=0;for(var i=0;i<ss.length;i++){var dn=i<CH.length?CH[i].t<=t:t>=TOTAL-0.05;ss[i].classList.toggle('done',dn);if(dn)cu=i}for(i=0;i<ss.length;i++)ss[i].classList.toggle('cur',i===cu);
   if(mode==='film'){var k=0;for(var j=0;j<CH.length;j++)if(t>=CH[j].t)k=j;if(k!==ch){var o=ch;ch=k;if(o<0)panel()}}ticks();
   requestAnimationFrame(tick);
 }
