@@ -248,6 +248,14 @@ body.plan .ticks{display:none}
 .rail s.cur em{color:var(--ink)}
 @media (max-width:760px){.rail s em{display:none;font-size:12px}.rail s.cur em{display:block}}
 body.plan .dock,body.plan .dock.dt{display:none}
+.lights{position:fixed;z-index:6;right:var(--pad-r);top:calc(70px + env(safe-area-inset-top,0px));display:flex;gap:6px;align-items:center}
+.lights.decor{top:calc(106px + env(safe-area-inset-top,0px))}
+.lights button{appearance:none;border:1px solid var(--line);background:rgba(8,20,36,.55);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;color:var(--ink-soft);cursor:pointer}
+.lights button.on{border-color:var(--amber);color:var(--ink)}
+.lights .soon{border-style:dashed;color:var(--dim);cursor:default}
+.lights .soon sup{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-left:5px;vertical-align:top;position:relative;top:1px}
+body.view .lights{display:none}
+@media (max-width:760px){.lights{top:calc(62px + env(safe-area-inset-top,0px));gap:5px}.lights.decor{top:calc(92px + env(safe-area-inset-top,0px))}.lights button{padding:4px 9px;font-size:11px}}
 body.plan #pin ul.tl,body.plan #pin .note{display:block}
 @media (min-width:761px){body.plan .shade{opacity:1;background:linear-gradient(90deg,rgba(8,20,36,.93) 0,rgba(8,20,36,.86) 430px,rgba(8,20,36,0) 590px)}}
 </style>
@@ -263,6 +271,7 @@ body.plan #pin ul.tl,body.plan #pin .note{display:block}
 <div class="shade"></div>
 
 <div class="lng" id="lng"><a class="home" id="home" href="https://pravdukhin.com/#interactive">← pravdukhin.com</a><button type="button" class="lsw" id="lsw" aria-haspopup="listbox" aria-expanded="false"><span id="lsc">RU</span><i class="cv"></i></button><div class="lsd" id="lsd" role="listbox"><button type="button" data-l="en" aria-pressed="false"><span class="k">EN</span>English<span class="ok">✓</span></button><button type="button" data-l="ru" aria-pressed="true"><span class="k">RU</span>Русский<span class="ok">✓</span></button></div></div>
+<div class="lights" id="lights"></div><div class="lights decor" id="decor"></div>
 <ol class="ticks" id="ticks"></ol>
 <div class="panel"><div class="pin" id="pin" aria-live="polite"></div></div>
 <div class="dock dk" id="dock"></div>
@@ -561,6 +570,12 @@ function lsOpen(o){$('lsd').classList.toggle('open',o);$('lsw').setAttribute('ar
 $('lng').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='lsw'){lsOpen(!$('lsd').classList.contains('open'));return}if(b.dataset.l){document.documentElement.lang=b.dataset.l;try{document.dispatchEvent(new CustomEvent('sitelang',{bubbles:true,detail:{lang:b.dataset.l}}))}catch(x){}try{localStorage.setItem('lang',b.dataset.l)}catch(x){}lsOpen(false)}});
 document.addEventListener('pointerdown',function(e){if(!e.target.closest||!e.target.closest('#lng'))lsOpen(false)});
 new MutationObserver(applyLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function fakeBtns(){var ru=lang()==='ru',so=ru?'скоро':'soon',L=ru?'Свет':'Light',D=ru?'Декор':'Decor';
+  $('lights').innerHTML='<button class="on">'+L+' 1</button><button class="soon" data-soon="l">'+L+' 2<sup>'+so+'</sup></button>';
+  $('decor').innerHTML='<button class="on">'+D+' 1</button><button class="soon" data-soon="d">'+D+' 2<sup>'+so+'</sup></button>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-soon]');if(!b)return;var ru=lang()==='ru';
+  toast(b.dataset.soon==='l'?(ru?'Вторая схема света в разработке':'A second lighting scheme is in the works'):(ru?'Второй вариант декора в разработке':'A second decor option is in the works'))});
+var _al=applyLang;applyLang=function(){_al();fakeBtns()};
 ch=0;applyLang();icon();
 if(location.hash==='#plan'){seek(TOTAL-0.4,false);toPlan();if(small)$('planImg').addEventListener('load',centrePlan)}else seek(0,true);
 requestAnimationFrame(tick);
