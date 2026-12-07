@@ -316,10 +316,10 @@ var T={ru:{viewW:'вид на сцену',steps:['3D','Схема'],planL:'Сх�
 var TBL=[[1, 1033.9, 267.0], [2, 928.5, 289.6], [3, 997.1, 382.4], [4, 865.3, 385.4], [5, 928.5, 481.6], [6, 997.5, 573.6], [7, 858.6, 582.8], [8, 1030.1, 697.1], [9, 929.3, 681.2]];var LOUD=[1,8];
 function PV(k){return 'media/'+(small?'pm_':'p_')+k+'.mp4?v=1'}
 var TB=[
- {n:1,x:1033.9,y:267.0,img:'media/v_1.jpg?v=1',pass:PV('1'),back:PV('1r'),ru:'Стол 1',en:'Table 1'},
- {n:2,x:928.5,y:289.6,img:'media/v_2.jpg?v=1',pass:PV('2'),back:PV('2r'),ru:'Стол 2',en:'Table 2'},
+ {n:2,x:928.5,y:289.6,img:'media/v_1.jpg?v=1',pass:PV('1'),back:PV('1r'),ru:'Стол 2',en:'Table 2'},
+ {n:4,x:865.3,y:385.4,img:'media/v_7.jpg?v=1',pass:PV('7'),back:PV('7r'),ru:'Стол 4',en:'Table 4'},
  {n:5,x:928.5,y:481.6,img:'media/v_5.jpg?v=1',pass:PV('5'),back:PV('5r'),ru:'Стол 5',en:'Table 5'},
- {n:7,x:858.6,y:582.8,img:'media/v_7.jpg?v=1',pass:PV('7'),back:PV('7r'),ru:'Стол 7',en:'Table 7'}
+ {n:9,x:929.3,y:681.2,img:'media/v_2.jpg?v=1',pass:PV('2'),back:PV('2r'),ru:'Стол 9',en:'Table 9'}
 ];
 function lang(){return (document.documentElement.lang||'ru').slice(0,2)==='en'?'en':'ru'}
 function tt(k,v){var x=T[lang()][k];if(v)for(var q in v)x=String(x).split('{'+q+'}').join(v[q]);return x}
