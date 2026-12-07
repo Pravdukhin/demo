@@ -443,7 +443,7 @@ function mtx(c){var r=$('planImg').getBoundingClientRect(),v=vbox(),k=Math.max(v
   var M=[k*A[0][0]*s1,k*A[1][0]*s1,k*A[0][1]*s1,k*A[1][1]*s1],tx=ox+k*(A[0][0]*180+A[0][1]*690+A[0][2]),ty=oy+k*(A[1][0]*180+A[1][1]*690+A[1][2]);
   return {r:r,m:'matrix('+M.concat([tx-r.left,ty-r.top]).join(',')+')'}}
 function mkClone(r){var d=document.createElement('div');d.className='pclone';d.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';d.innerHTML='<img src="media/plan.webp" alt="">';$('Lpass').appendChild(d);return d}
-var PB=0,RATE=1.7;
+var PB=0,RATE=2.8;
 function vidReady(v,src,cb){v.style.opacity=0;if(v.getAttribute('src')!==src){v.src=src}var done=false;function go(){if(done)return;done=true;cb()}
   if(v.readyState>=2){try{v.currentTime=0}catch(e){}setTimeout(go,30)}else{v.addEventListener('loadeddata',go,{once:true});v.load()}setTimeout(go,2500)}
 function openView(n){var c=TB.filter(function(b){return b.n===n})[0];if(!c)return;
