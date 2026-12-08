@@ -230,9 +230,9 @@ body.plan .ticks{display:none}
   .swh i{position:relative;width:14px;height:22px;border:1.5px solid var(--ink-soft);border-radius:9px;flex:none}
   .swh i::after{content:"";position:absolute;left:50%;bottom:4px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--amber);animation:sw 1.6s ease-in-out infinite}
   .swh.dn i::after{bottom:auto;top:4px;animation-name:swd}
-  .planwrap{left:0;right:0;top:var(--vt);bottom:auto;height:var(--vh);overflow-x:auto;overflow-y:hidden}
-  .planbox{position:relative;inset:auto;height:calc(var(--vh) * 2.7);width:calc(var(--vh) * 2.7 * 1.7778);margin-top:calc(var(--vh) * -1.12)}
-  body.plan .planwrap{height:calc(var(--vh) * 1.6)}body.plan .panel{top:calc(var(--vt) + var(--vh) * 1.6)}body.plan .swh{top:calc(var(--vt) + var(--vh) * 1.6 + 10px)}
+  .planwrap{left:0;right:0;top:var(--vt);bottom:auto;height:var(--vh);overflow:hidden}
+  .planbox{position:relative;inset:auto;height:calc(100vw * 1080 / 1110);width:calc(100vw * 1920 / 1110);margin-top:calc(100vw * -300 / 1110);margin-left:calc(100vw * -190 / 1110)}
+  body.plan .planwrap{height:calc(100vw * 760 / 1110)}body.plan .panel{top:calc(var(--vt) + 100vw * 760 / 1110)}body.plan .swh{top:calc(var(--vt) + 100vw * 760 / 1110 + 10px)}
   .big{left:50%;top:calc(var(--vt) + 28vw);width:64px;height:64px}
   body.plan .bar,body.view .bar{visibility:hidden}
   .dock,body.plan .dock,body.plan .dock.dt{display:none}
@@ -437,7 +437,7 @@ function cut(id){var L=['Lfilm','Lplan','Lview','Lpass'];L.forEach(function(x){$
 function under(id){var e=$(id);e.style.transition='none';e.classList.add('on');void e.offsetWidth;e.style.transition='';show(id)}
 function toFilm(t,play){mode='film';ch=-1;show('Lfilm');seek(t||0,play!==false);icon()}
 function toPlan(){var fromV=mode==='view';A().pause();if(PB!==2){PB=0;$('pv').pause()}$('big').hidden=true;pos=null;mode='plan';cur=null;if($('Lpass').classList.contains('on'))under('Lplan');else show('Lplan');marks();panel();icon();if(small&&!fromV)centrePlan();requestAnimationFrame(placeDock)}
-function centrePlan(){var w=$('planwrap');function c(){w.scrollLeft=Math.max(0,1040/1920*w.scrollWidth-w.clientWidth/2)}c();requestAnimationFrame(c);setTimeout(c,120);setTimeout(c,500)}
+function centrePlan(){$('planwrap').scrollLeft=0}
 function vbox(){var W=innerWidth,H=innerHeight;if(small){var cs=getComputedStyle(document.documentElement),r=$('vImg').getBoundingClientRect();return {x:0,y:r.top||parseFloat(cs.getPropertyValue('--top'))||56,w:W,h:W*0.5625}}return {x:0,y:0,w:W,h:H}}
 function mtx(c){var r=$('planImg').getBoundingClientRect(),v=vbox(),k=Math.max(v.w/1280,v.h/720),ox=v.x+(v.w-1280*k)/2,oy=v.y+(v.h-720*k)/2,A=c.a,s1=2800/r.width/0.8;
   var M=[k*A[0][0]*s1,k*A[1][0]*s1,k*A[0][1]*s1,k*A[1][1]*s1],tx=ox+k*(A[0][0]*180+A[0][1]*690+A[0][2]),ty=oy+k*(A[1][0]*180+A[1][1]*690+A[1][2]);
@@ -546,7 +546,7 @@ document.addEventListener('click',function(e){if(supp||mode!=='plan')return;var 
   var li=e.target.closest('.seats li');if(li&&picked&&curTable!=null){moveToSeat(picked,curTable,+li.dataset.s);return}
   if(e.target.closest('.tray')&&picked&&at[picked])unseat(picked)});
 window.addEventListener('resize',function(){placeDock();placeV()});
-function marks(){var o='',me=picked&&at[picked]?at[picked][0]:null,k=small?1.6:1;
+function marks(){var o='',me=picked&&at[picked]?at[picked][0]:null,k=small?1.8:1;
   TBL.forEach(function(t){var n=t[0],v=viewOf(n),c=(v?'mk':'tb')+(n===curTable?' on':'')+(n===me&&n!==curTable?' me':'')+(seatsOf(n).indexOf(null)<0?' full':'');
     o+='<g class="'+c+'" data-n="'+n+'"'+(k>1?' transform="translate('+t[1]+' '+t[2]+') scale('+k+') translate('+(-t[1])+' '+(-t[2])+')"':'')+'><circle class="hit" cx="'+t[1]+'" cy="'+t[2]+'" r="20"/>';
     if(v)o+='<circle class="h" cx="'+t[1]+'" cy="'+t[2]+'" r="24"/><circle class="r" cx="'+t[1]+'" cy="'+t[2]+'" r="17.5"/><text x="'+t[1]+'" y="'+(t[2]+1)+'">'+n+'</text>';
