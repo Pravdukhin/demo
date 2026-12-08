@@ -265,7 +265,7 @@ body.plan #pin ul.tl,body.plan #pin .note{display:block}
 
 <div class="stage">
   <div class="layer L-film on" id="Lfilm"><video id="v0" class="on" muted playsinline preload="auto" poster="media/poster.jpg?v=1"></video><video id="v1" muted playsinline preload="auto"></video></div>
-  <div class="layer L-plan" id="Lplan"><div class="planwrap" id="planwrap"><div class="planbox" id="planbox"><img id="planImg" src="media/plan_f.jpg?v=1" alt="" width="1920" height="1080"><svg id="svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg><button class="vbtn" id="vbtn" hidden></button></div></div></div>
+  <div class="layer L-plan" id="Lplan"><div class="planwrap" id="planwrap"><div class="planbox" id="planbox"><img id="planImg" src="media/plan_f3.jpg?v=1" alt="" width="1920" height="1080"><svg id="svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg><button class="vbtn" id="vbtn" hidden></button></div></div></div>
   <div class="layer L-view" id="Lview"><img id="vImg" alt=""></div>
   <div class="layer L-pass" id="Lpass"><video id="pv" muted playsinline preload="auto"></video></div>
 </div>
@@ -294,7 +294,7 @@ var ST=small?[0]:[0,20,40],N=ST.length;
 function segOf(t){var i=N-1;while(i>0&&t<ST[i])i--;return i}
 function segLen(i){return (i+1<N?ST[i+1]:TOTAL)-ST[i]}
 var BL=[];
-function url(i){return small?'media/film_m.mp4?v=1':'media/d'+i+'.mp4?v=1'}
+function url(i){return small?'media/film_m2.mp4?v=1':(i===2?'media/d2b.mp4?v=1':'media/d'+i+'.mp4?v=1')}
 function src(i){return BL[i]||url(i)}
 var pfOn=false;
 function ldShow(){var c='rgba(232,236,241,.3)',R=[],k,g=[];
@@ -437,7 +437,7 @@ function vbox(){var W=innerWidth,H=innerHeight;if(small){var cs=getComputedStyle
 function mtx(c){var r=$('planImg').getBoundingClientRect(),v=vbox(),k=Math.max(v.w/1280,v.h/720),ox=v.x+(v.w-1280*k)/2,oy=v.y+(v.h-720*k)/2,A=c.a,s1=2800/r.width/0.8;
   var M=[k*A[0][0]*s1,k*A[1][0]*s1,k*A[0][1]*s1,k*A[1][1]*s1],tx=ox+k*(A[0][0]*180+A[0][1]*690+A[0][2]),ty=oy+k*(A[1][0]*180+A[1][1]*690+A[1][2]);
   return {r:r,m:'matrix('+M.concat([tx-r.left,ty-r.top]).join(',')+')'}}
-function mkClone(r){var d=document.createElement('div');d.className='pclone';d.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';d.innerHTML='<img src="media/plan.webp" alt="">';$('Lpass').appendChild(d);return d}
+function mkClone(r){var d=document.createElement('div');d.className='pclone';d.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';d.innerHTML='<img src="media/plan3.webp" alt="">';$('Lpass').appendChild(d);return d}
 var PB=0,RATE=small?2.8:1;
 function vidReady(v,src,cb){v.style.opacity=0;if(v.getAttribute('src')!==src){v.src=src}var done=false;function go(){if(done)return;done=true;cb()}
   if(v.readyState>=2){try{v.currentTime=0}catch(e){}setTimeout(go,30)}else{v.addEventListener('loadeddata',go,{once:true});v.load()}setTimeout(go,2500)}
