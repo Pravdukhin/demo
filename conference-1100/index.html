@@ -260,7 +260,7 @@ body.plan .ticks{display:none}
 </div>
 <div class="shade"></div>
 
-<div class="lng" id="lng"><a class="home" id="home" href="https://pravdukhin.com/#interactive">← pravdukhin.com</a><button type="button" class="lsw" id="lsw" aria-haspopup="listbox" aria-expanded="false"><span id="lsc">RU</span><i class="cv"></i></button><div class="lsd" id="lsd" role="listbox"><button type="button" data-l="en" aria-pressed="false"><span class="k">EN</span>English<span class="ok">✓</span></button><button type="button" data-l="ru" aria-pressed="true"><span class="k">RU</span>Русский<span class="ok">✓</span></button></div></div>
+<div class="lng" id="lng"><a class="home" id="home" href="https://pravdukhin.com/?pr=4#interactive">← pravdukhin.com</a><button type="button" class="lsw" id="lsw" aria-haspopup="listbox" aria-expanded="false"><span id="lsc">RU</span><i class="cv"></i></button><div class="lsd" id="lsd" role="listbox"><button type="button" data-l="en" aria-pressed="false"><span class="k">EN</span>English<span class="ok">✓</span></button><button type="button" data-l="ru" aria-pressed="true"><span class="k">RU</span>Русский<span class="ok">✓</span></button></div></div>
 <ol class="ticks" id="ticks"></ol>
 <div class="panel"><div class="pin" id="pin" aria-live="polite"></div></div>
 <div class="dock dk" id="dock"></div>
@@ -590,6 +590,7 @@ if(location.hash==='#plan'){seek(TOTAL-0.4,false);toPlan();if(small)$('planImg')
 requestAnimationFrame(tick);
 })();
 </script>
-<script src="https://pravdukhin.com/nav.js?v=26" data-v="D" data-page="pres" data-main="https://pravdukhin.com/" data-scan="https://pravdukhin.com/3d-venue-scanning/"></script>
+<script>(function(){var h=document.getElementById("home");if(!h)return;function u(){var l=(document.documentElement.lang||"ru").slice(0,2)==="ru"?"ru":"en";h.href="https://pravdukhin.com/?lang="+l+"&pr=4#interactive"}u();h.addEventListener("pointerdown",u);h.addEventListener("click",u);new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script>
+<script src="https://pravdukhin.com/nav.js?v=37" data-v="D" data-page="pres" data-main="https://pravdukhin.com/" data-scan="https://pravdukhin.com/3d-venue-scanning/"></script>
 </body>
 </html>
